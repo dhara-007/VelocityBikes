@@ -1,0 +1,610 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Velocity Bikes | Premium Showroom</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #090909;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 7%;
+    background: #111;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid #e63946;
+}
+
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 24px;
+    color: #e63946;
+    font-weight: 800;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #e63946;
+}
+
+.menu {
+    display: none;
+    font-size: 25px;
+    cursor: pointer;
+    color: #e63946;
+}
+
+.hero {
+    min-height: 85vh;
+    background:
+    linear-gradient(90deg, rgba(0,0,0,.9), rgba(0,0,0,.3)),
+    url('https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=1800');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    padding: 8%;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(38px, 6vw, 70px);
+    line-height: 1.2;
+}
+
+.hero span {
+    color: #e63946;
+}
+
+.hero p {
+    color: #ccc;
+    margin: 22px 0;
+    line-height: 1.8;
+}
+
+.btn {
+    display: inline-block;
+    background: #e63946;
+    color: white;
+    padding: 13px 25px;
+    border: none;
+    text-decoration: none;
+    cursor: pointer;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+.btn:hover {
+    background: white;
+    color: #111;
+}
+
+section {
+    padding: 75px 7%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-title h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 32px;
+    color: #e63946;
+}
+
+.section-title p {
+    color: #aaa;
+    margin-top: 10px;
+}
+
+.search {
+    display: block;
+    width: 100%;
+    max-width: 450px;
+    padding: 14px;
+    margin: 0 auto 30px;
+    background: #191919;
+    border: 1px solid #555;
+    color: white;
+}
+
+.filters {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.filters button {
+    background: transparent;
+    border: 1px solid #e63946;
+    color: white;
+    padding: 10px 20px;
+    cursor: pointer;
+}
+
+.filters button:hover,
+.filters button.active {
+    background: #e63946;
+}
+
+.bike-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+}
+
+.bike-card {
+    background: #171717;
+    border: 1px solid #333;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.bike-card:hover {
+    transform: translateY(-8px);
+    border-color: #e63946;
+}
+
+.bike-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.bike-info {
+    padding: 20px;
+}
+
+.bike-info h3 {
+    color: #e63946;
+    font-size: 22px;
+}
+
+.bike-info p {
+    color: #aaa;
+    font-size: 13px;
+    margin: 10px 0;
+}
+
+.price {
+    color: white !important;
+    font-size: 17px !important;
+}
+
+.about {
+    background: #151515;
+    text-align: center;
+}
+
+.about p {
+    max-width: 750px;
+    margin: 20px auto;
+    line-height: 1.9;
+    color: #bbb;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    margin-top: 35px;
+}
+
+.feature {
+    background: #222;
+    padding: 25px;
+    border-bottom: 3px solid #e63946;
+}
+
+.feature h3 {
+    color: #e63946;
+    margin-bottom: 10px;
+}
+
+.booking {
+    background: linear-gradient(120deg, #161616, #281416);
+}
+
+.booking-form {
+    max-width: 600px;
+    margin: auto;
+    background: #111;
+    border: 1px solid #e63946;
+    padding: 30px;
+}
+
+.booking-form h3 {
+    color: #e63946;
+    margin-bottom: 20px;
+    font-size: 25px;
+}
+
+.booking-form input,
+.booking-form select,
+.booking-form textarea {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 15px;
+    background: #222;
+    color: white;
+    border: 1px solid #555;
+    font-family: inherit;
+}
+
+.booking-form .btn {
+    width: 100%;
+}
+
+#message {
+    color: #e63946;
+    text-align: center;
+    margin-top: 15px;
+}
+
+footer {
+    background: #050505;
+    padding: 35px;
+    text-align: center;
+    color: #999;
+}
+
+footer h2 {
+    color: #e63946;
+    font-family: 'Orbitron', sans-serif;
+    margin-bottom: 12px;
+}
+
+@media(max-width: 750px) {
+    header {
+        padding: 18px 5%;
+    }
+
+    .menu {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: #111;
+        padding: 20px;
+    }
+
+    nav.show {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav a {
+        margin: 0;
+    }
+
+    .hero {
+        min-height: 70vh;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">VELOCITY BIKES</div>
+
+    <div class="menu" onclick="toggleMenu()">☰</div>
+
+    <nav id="navbar">
+        <a href="#home">Home</a>
+        <a href="#bikes">Bikes</a>
+        <a href="#about">About</a>
+        <a href="#booking">Booking</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<div class="hero" id="home">
+    <div class="hero-content">
+        <h1>RIDE YOUR <span>DREAM</span></h1>
+
+        <p>
+            Feel the power. Experience the freedom.
+            Discover premium motorcycles designed for
+            performance, adventure and style.
+        </p>
+
+        <a href="#bikes" class="btn">EXPLORE BIKES</a>
+    </div>
+</div>
+
+<section id="bikes">
+
+    <div class="section-title">
+        <h2>OUR BIKE COLLECTION</h2>
+        <p>Find the perfect machine for your next journey.</p>
+    </div>
+
+    <input type="text" class="search"
+    id="search" placeholder="Search your favourite bike..."
+    oninput="searchBikes()">
+
+    <div class="filters">
+        <button class="active" onclick="filterBikes('all',this)">All</button>
+        <button onclick="filterBikes('sports',this)">Sports</button>
+        <button onclick="filterBikes('cruiser',this)">Cruiser</button>
+        <button onclick="filterBikes('adventure',this)">Adventure</button>
+        <button onclick="filterBikes('street',this)">Street</button>
+    </div>
+
+    <div class="bike-container" id="bikeContainer">
+
+        <div class="bike-card" data-category="sports">
+            <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=800" alt="Sports motorcycle">
+            <div class="bike-info">
+                <h3>Kawasaki Ninja</h3>
+                <p>Sports Bike | Powerful Performance</p>
+                <p class="price">₹5.50 Lakh*</p>
+                <button class="btn" onclick="selectBike('Kawasaki Ninja')">Book Now</button>
+            </div>
+        </div>
+
+        <div class="bike-card" data-category="cruiser">
+            <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=800" alt="Cruiser motorcycle">
+            <div class="bike-info">
+                <h3>Royal Enfield</h3>
+                <p>Cruiser | Classic Design</p>
+                <p class="price">₹2.50 Lakh*</p>
+                <button class="btn" onclick="selectBike('Royal Enfield')">Book Now</button>
+            </div>
+        </div>
+
+        <div class="bike-card" data-category="sports">
+            <img src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?w=800" alt="Sports bike">
+            <div class="bike-info">
+                <h3>BMW Sports Bike</h3>
+                <p>Sports Bike | Premium Technology</p>
+                <p class="price">₹20 Lakh*</p>
+                <button class="btn" onclick="selectBike('BMW Sports Bike')">Book Now</button>
+            </div>
+        </div>
+
+        <div class="bike-card" data-category="adventure">
+            <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=800" alt="Adventure motorcycle">
+            <div class="bike-info">
+                <h3>Adventure Bike</h3>
+                <p>Adventure | Touring Experience</p>
+                <p class="price">₹4.50 Lakh*</p>
+                <button class="btn" onclick="selectBike('Adventure Bike')">Book Now</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="about" id="about">
+
+    <div class="section-title">
+        <h2>WHY VELOCITY BIKES?</h2>
+    </div>
+
+    <p>
+        Velocity Bikes brings together premium motorcycles,
+        modern technology and exceptional riding experiences.
+        Explore our collection and discover a bike that matches
+        your passion.
+    </p>
+
+    <div class="features">
+        <div class="feature">
+            <h3>Premium Bikes</h3>
+            <p>Explore exclusive models.</p>
+        </div>
+
+        <div class="feature">
+            <h3>Easy Booking</h3>
+            <p>Simple appointment booking.</p>
+        </div>
+
+        <div class="feature">
+            <h3>Test Ride</h3>
+            <p>Schedule a test ride.</p>
+        </div>
+
+        <div class="feature">
+            <h3>Support</h3>
+            <p>Customer assistance.</p>
+        </div>
+    </div>
+
+</section>
+
+<section class="booking" id="booking">
+
+    <div class="section-title">
+        <h2>BOOK YOUR BIKE</h2>
+        <p>Schedule your showroom visit or test ride.</p>
+    </div>
+
+    <form class="booking-form" onsubmit="bookBike(event)">
+
+        <h3>Booking Details</h3>
+
+        <input type="text" id="name"
+        placeholder="Your Name" required>
+
+        <input type="tel" id="phone"
+        placeholder="10 Digit Phone Number"
+        pattern="[0-9]{10}" required>
+
+        <select id="bike" required>
+            <option value="">Select Your Bike</option>
+            <option>Kawasaki Ninja</option>
+            <option>Royal Enfield</option>
+            <option>BMW Sports Bike</option>
+            <option>Adventure Bike</option>
+        </select>
+
+        <select id="bookingType" required>
+            <option value="">Select Booking Type</option>
+            <option>Showroom Appointment</option>
+            <option>Test Ride</option>
+        </select>
+
+        <input type="date" id="date" required>
+
+        <textarea id="notes" rows="4"
+        placeholder="Additional Message (Optional)"></textarea>
+
+        <button class="btn" type="submit">
+            CONFIRM BOOKING
+        </button>
+
+        <p id="message"></p>
+
+    </form>
+
+</section>
+
+<footer id="contact">
+
+    <h2>VELOCITY BIKES</h2>
+
+    <p>Ride with Passion. Ride with Power.</p>
+
+    <p>Contact: info@velocitybikes.example</p>
+
+    <p>© 2026 Velocity Bikes. Demo Website.</p>
+
+</footer>
+
+<script>
+
+function toggleMenu() {
+    document.getElementById("navbar").classList.toggle("show");
+}
+
+function filterBikes(category, button) {
+
+    let cards = document.querySelectorAll(".bike-card");
+
+    document.querySelectorAll(".filters button").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    cards.forEach(card => {
+
+        if (category === "all" ||
+            card.dataset.category === category) {
+
+            card.style.display = "block";
+
+        } else {
+
+            card.style.display = "none";
+
+        }
+
+    });
+
+    document.getElementById("search").value = "";
+
+}
+
+function searchBikes() {
+
+    let value = document.getElementById("search")
+        .value.toLowerCase();
+
+    document.querySelectorAll(".bike-card").forEach(card => {
+
+        let name = card.querySelector("h3")
+            .innerText.toLowerCase();
+
+        card.style.display =
+            name.includes(value) ? "block" : "none";
+
+    });
+
+    document.querySelectorAll(".filters button").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+}
+
+function selectBike(bikeName) {
+
+    document.getElementById("bike").value = bikeName;
+
+    document.getElementById("booking").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+document.getElementById("date").min =
+    new Date().toISOString().split("T")[0];
+
+function bookBike(event) {
+
+    event.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let bike = document.getElementById("bike").value;
+    let type = document.getElementById("bookingType").value;
+
+    document.getElementById("message").innerText =
+        "Thank you " + name +
+        "! Your " + type +
+        " request for " + bike +
+        " has been completed in this demo.";
+
+    event.target.reset();
+
+    document.getElementById("date").min =
+        new Date().toISOString().split("T")[0];
+
+}
+
+</script>
+
+</body>
+</html>
